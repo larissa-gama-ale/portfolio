@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1e25'/%3E%3Cpath fill='%23a0adbe' d='M6 26V6h5l10 13V6h5v20h-5L11 13v13z'/%3E%3C/svg%3E">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Operation Blackout · Nexus Tech</title>
+    <link rel="stylesheet" href="./game/css/game.css?v=7" />
+    <script defer src="./game/vendor/phaser.min.js"></script>
+    <script defer src="./game/js/core/mission.js?v=6"></script>
+    <script defer src="./game/js/core/art.js?v=6"></script>
+    <script defer src="./game/js/missions/soc/soc-mission.js?v=6"></script>
+    <script defer src="./game/js/missions/soc/soc-room.js?v=6"></script>
+    <script defer src="./game/js/missions/soc/soc-ui.js?v=7"></script>
+    <link rel="stylesheet" href="./game/css/network.css?v=6" />
+    <script defer src="./game/js/missions/network/network-mission.js?v=6"></script>
+    <script defer src="./game/js/missions/network/network-map.js?v=6"></script>
+    <script defer src="./game/js/missions/network/network-ui.js?v=6"></script>
+    <link rel="stylesheet" href="./game/css/blackout.css?v=6">
+    <script defer src="./game/js/missions/blackout/blackout-state.js?v=6"></script>
+    <script defer src="./game/js/missions/blackout/blackout-room.js?v=6"></script>
+    <script defer src="./game/js/missions/blackout/blackout-panels.js?v=6"></script>
+    <script defer src="./game/js/missions/blackout/blackout-ui.js?v=6"></script>
+    <link rel="stylesheet" href="./game/css/final.css?v=6">
+    <script defer src="./game/js/missions/final/final-case.js?v=6"></script>
+    <script defer src="./game/js/missions/final/final-room.js?v=6"></script>
+    <script defer src="./game/js/missions/final/final-board.js?v=6"></script>
+    <script defer src="./game/js/missions/final/final-ending.js?v=7"></script>
+    <script defer src="./game/js/core/mission-menu.js?v=6"></script>
+    <script defer src="./game/js/core/office.js?v=7"></script>
+    <script defer src="./game/js/core/interface.js?v=8"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="identity">
+        <b aria-hidden="true">N<span>╱</span></b
+        ><span>NEXUS TECH<small>SECURITY OPERATIONS CENTER</small></span>
+      </div>
+      <nav aria-label="Controles da sessão">
+        <button id="journal">Diário</button><button id="help">Ajuda</button
+        ><button id="settings">Configurações</button
+        ><button id="pause">Pausa</button><button id="exit">Sair</button>
+      </nav>
+    </header>
+    <main>
+      <div class="head">
+        <div>
+          <small>CYBER DEFENSE</small>
+          <h1>OPERATION BLACKOUT</h1>
+        </div>
+        <div class="metrics" aria-label="Indicadores da missão">
+          <span>SECURITY SCORE<b id="security">0/40</b></span
+          ><span>EVIDENCE QUALITY<b id="evidence">0/40</b></span
+          ><span>COMPANY RESILIENCE<b id="resilience">0/20</b></span>
+        </div>
+      </div>
+      <div class="objective">
+        <strong>MISSÃO 01</strong
+        ><span id="objective" role="status">O e-mail suspeito</span>
+      </div>
+      <div id="incident-status" hidden aria-label="Estado da empresa"></div>
+      <div class="stage">
+        <div
+          id="world"
+          role="img"
+          aria-label="Escritório da Nexus Tech visto de cima. Use as setas, arraste no cenário ou o botão Ir ao objetivo."
+        ></div>
+        <span id="target-label" aria-hidden="true" hidden></span>
+        <span class="location"
+          >◆ &nbsp; ANDAR 01 &nbsp; / &nbsp; FINANCEIRO</span
+        >
+      </div>
+      <div class="controls">
+        <button id="choose-mission">SELECIONAR MISSÃO</button>
+        <span class="keys">WASD / SETAS · MOVER</span>
+        <span class="keys keys-touch">ARRASTE NO CENÁRIO · MOVER</span>
+        <div class="actions">
+          <button id="guide">Ir ao objetivo</button
+          ><button id="interact" disabled>Interagir · E</button>
+        </div>
+      </div>
+      <span id="nearby" class="visually-hidden" role="status"></span>
+    </main>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

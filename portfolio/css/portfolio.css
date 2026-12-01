@@ -1,0 +1,1021 @@
+/* Portfólio — complementa shared/css/base.css.
+   Paleta própria da página profissional: grafite, branco e cinza predominam e o
+   vermelho aparece só em detalhes. As variáveis da base são redefinidas aqui
+   para recolorir os componentes compartilhados (marca, eyebrow, foco) sem
+   alterar base.css, que a home continua usando com a paleta original. */
+
+:root {
+    --bg: #101217;
+    --white: #f5f5f5;
+    --gray: #94a3b8; /* texto secundário: cinza azulado legível (contraste ~7:1) */
+    --red: #c92b3b;
+    --line: #2a303a;
+    --line-soft: #1e222a;
+    --text: #cbd5e1;
+    --dim: #64748b; /* cinza azulado: linhas, separadores e detalhes */
+    --header: 72px;
+    --accent: var(--red);
+    --slate: var(--white);
+    --muted: var(--gray)
+}
+
+body {
+    color: var(--white)
+}
+
+body:before {
+    background-image: radial-gradient(#ffffff12 .85px, transparent 1px), linear-gradient(#ffffff07 1px, transparent 1px), linear-gradient(90deg, #ffffff07 1px, transparent 1px);
+    background-size: 64px 64px, 64px 64px, 64px 64px
+}
+
+em {
+    color: var(--dim)
+}
+
+::selection {
+    background: #c92b3b66;
+    color: var(--white)
+}
+
+main {
+    display: block;
+    padding: 0
+}
+
+/* ---------- Cabeçalho ---------- */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #101217db;
+    backdrop-filter: blur(10px)
+}
+
+a.brand {
+    color: inherit;
+    text-decoration: none
+}
+
+.brand span {
+    color: var(--red)
+}
+
+.brand svg {
+    stroke: var(--red)
+}
+
+.pnav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font: 11px var(--mono);
+    letter-spacing: 1px
+}
+
+.pnav a {
+    position: relative;
+    padding: 8px 0;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color .2s
+}
+
+.pnav a i {
+    font-style: normal;
+    color: var(--red);
+    margin-right: 7px
+}
+
+.pnav a:not(.back)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 1px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease
+}
+
+.pnav a:hover,
+.pnav a:focus-visible {
+    color: var(--white)
+}
+
+.pnav a:hover::after,
+.pnav a:focus-visible::after {
+    transform: scaleX(1)
+}
+
+.pnav .back {
+    padding-left: 24px;
+    border-left: 1px solid var(--line)
+}
+
+.pnav .back span {
+    color: var(--red)
+}
+
+/* ---------- 00 · Apresentação ---------- */
+
+/* altura da tela útil (sem o cabeçalho), com limites para telas muito baixas ou muito altas */
+.intro-hero {
+    position: relative;
+    isolation: isolate;
+    height: clamp(560px, calc(100svh - var(--header)), 900px);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--line)
+}
+
+/* foto à direita, contida na seção; rosto em ~68% x / 31% y da imagem original */
+.hero-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 58%;
+    z-index: -1
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 76% 28%
+}
+
+/* funde a borda esquerda e a base da foto com o fundo */
+.hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, var(--bg) 0%, #10121799 18%, #10121700 42%),
+        linear-gradient(0deg, var(--bg) 0%, #10121700 22%),
+        linear-gradient(180deg, #10121766 0%, #10121700 12%)
+}
+
+.no-photo .hero-photo {
+    display: none
+}
+
+.hero-content {
+    position: relative;
+    padding-block: clamp(24px, 4svh, 48px)
+}
+
+/* o nome também respeita a altura da tela, para caber na primeira dobra */
+.name {
+    font: 700 clamp(44px, min(8.6vw, 12.5svh), 140px)/.9 Barlow, 'Arial Narrow', sans-serif;
+    letter-spacing: -.03em;
+    margin: clamp(16px, 3svh, 26px) 0 clamp(14px, 2.6svh, 22px);
+    cursor: default;
+    user-select: none
+}
+
+.name .line {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    white-space: nowrap
+}
+
+/* cada letra mantém a largura original durante o embaralhamento */
+.name .ch {
+    display: inline-block;
+    width: auto;
+    text-align: center
+}
+
+.name .ch.scrambled {
+    color: #f5f5f5b3;
+    text-shadow: -2px 0 #c92b3b8c
+}
+
+.intro-hero .role {
+    display: block;
+    min-height: 1.4em;
+    line-height: 1.6;
+    font-size: clamp(11px, 1.15vw, 15px);
+    letter-spacing: 1.5px;
+    color: var(--white)
+}
+
+.intro-hero .role em {
+    margin: 0 6px;
+    color: var(--dim)
+}
+
+.intro-hero .cursor {
+    height: 1em;
+    width: .5em;
+    vertical-align: -.15em;
+    background: var(--red);
+    animation: blink 1.1s steps(1) infinite
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0
+    }
+}
+
+.hero-desc {
+    max-width: 440px;
+    margin: 18px 0 0;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text)
+}
+
+.hint {
+    margin: 22px 0 0;
+    font: 10px var(--mono);
+    letter-spacing: 1.4px;
+    color: var(--dim)
+}
+
+.hint span {
+    color: var(--red);
+    margin-right: 6px
+}
+
+.scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: clamp(18px, 4svh, 40px);
+    padding: 8px 0;
+    font: 10px var(--mono);
+    letter-spacing: 1.4px;
+    color: var(--gray);
+    text-decoration: none
+}
+
+.scroll-cue i {
+    position: relative;
+    width: 1px;
+    height: 28px;
+    background: var(--line);
+    overflow: hidden
+}
+
+.scroll-cue i::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 10px;
+    background: var(--red);
+    animation: cue 2.2s ease-in-out infinite
+}
+
+@keyframes cue {
+    from {
+        transform: translateY(-10px)
+    }
+
+    to {
+        transform: translateY(28px)
+    }
+}
+
+.scroll-cue:hover {
+    color: var(--white)
+}
+
+/* ---------- Seções ---------- */
+
+.sec {
+    padding-block: clamp(56px, 7vw, 96px);
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: var(--header)
+}
+
+.sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px 24px
+}
+
+.sec-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font: 11px var(--mono);
+    letter-spacing: 1.4px;
+    color: var(--gray)
+}
+
+.sec-label::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--red)
+}
+
+.sec-label b {
+    font-weight: 400;
+    color: var(--red)
+}
+
+.sec-title {
+    margin: 14px 0 0;
+    font: 700 clamp(36px, 4.6vw, 64px)/.95 Barlow, 'Arial Narrow', sans-serif;
+    letter-spacing: -.02em;
+    text-transform: uppercase
+}
+
+.scan {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font: 10px var(--mono);
+    letter-spacing: 1.4px;
+    color: var(--gray)
+}
+
+.scan i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: pulse 2.4s ease-in-out infinite
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .3
+    }
+}
+
+/* ---------- 01 · Sobre mim ---------- */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(36px, 6vw, 96px)
+}
+
+.facts {
+    margin: 32px 0 0
+}
+
+.facts div {
+    padding: 12px 0;
+    border-top: 1px solid var(--line)
+}
+
+.facts div:last-child {
+    border-bottom: 1px solid var(--line)
+}
+
+.facts dt {
+    font: 10px var(--mono);
+    letter-spacing: 1.4px;
+    color: var(--gray)
+}
+
+.facts dd {
+    margin: 5px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--white)
+}
+
+.about-body {
+    position: relative;
+    align-self: start;
+    padding-top: 28px;
+    border-top: 1px solid var(--line)
+}
+
+.about-body::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 56px;
+    height: 1px;
+    background: var(--red)
+}
+
+.about-body p {
+    margin: 0 0 18px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text)
+}
+
+.about-body .lead {
+    font-size: clamp(19px, 1.8vw, 24px);
+    line-height: 1.5;
+    color: var(--white)
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1px solid #3a4350;
+    color: var(--white);
+    text-decoration: none;
+    font: 12px var(--mono);
+    letter-spacing: 1px;
+    transition: border-color .25s, background-color .25s
+}
+
+.btn i {
+    width: 6px;
+    height: 6px;
+    background: var(--red);
+    transition: transform .25s
+}
+
+.btn span {
+    color: var(--gray);
+    transition: color .25s, transform .25s
+}
+
+.btn:hover,
+.btn:focus-visible {
+    border-color: var(--red);
+    background: #c92b3b10
+}
+
+.btn:focus-visible {
+    outline: 1px solid var(--red);
+    outline-offset: 3px
+}
+
+.btn:hover i,
+.btn:focus-visible i {
+    transform: rotate(45deg)
+}
+
+.btn:hover span,
+.btn:focus-visible span {
+    color: var(--white);
+    transform: translateX(3px)
+}
+
+/* ---------- 02 · Competências ---------- */
+
+.groups {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.group {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(20px, 6vw, 96px);
+    padding: 26px 0;
+    border-top: 1px solid var(--line)
+}
+
+/* marcador vermelho na linha do grupo; se estende no hover */
+.group::before,
+.tl-item::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--red);
+    transform: scaleX(.05);
+    transform-origin: left;
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1)
+}
+
+.group:hover::before,
+.tl-item:hover::before {
+    transform: scaleX(1)
+}
+
+.g-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px
+}
+
+.g-idx {
+    font: 12px var(--mono);
+    color: var(--red)
+}
+
+.g-head h3 {
+    margin: 0;
+    font: 700 clamp(22px, 2.3vw, 30px)/1.05 Barlow, 'Arial Narrow', sans-serif;
+    text-transform: uppercase
+}
+
+.g-meta {
+    display: block;
+    margin-top: 8px;
+    font: 10px var(--mono);
+    letter-spacing: 1.4px;
+    color: var(--gray)
+}
+
+.g-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px
+}
+
+.g-items li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 15px;
+    color: #dbe2ea
+}
+
+.g-items li::before {
+    content: "›";
+    font: 12px var(--mono);
+    color: var(--red)
+}
+
+/* ---------- 03 · Trajetória & conquistas ---------- */
+
+.timeline {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.tl-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    gap: 8px 28px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-top: 1px solid var(--line)
+}
+
+.tl-date {
+    font: 12px var(--mono);
+    letter-spacing: 1px;
+    color: var(--red)
+}
+
+.tl-main h3 {
+    margin: 0;
+    font: 700 clamp(21px, 2vw, 27px)/1.1 Barlow, 'Arial Narrow', sans-serif;
+    text-transform: uppercase
+}
+
+.tl-role {
+    margin: 6px 0 0;
+    font-size: 15px;
+    color: var(--white)
+}
+
+.tl-desc {
+    margin: 6px 0 0;
+    max-width: 620px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text)
+}
+
+.tl-kind {
+    font: 10px var(--mono);
+    letter-spacing: 1.4px;
+    color: var(--gray);
+    border: 1px solid var(--line);
+    padding: 4px 8px;
+    white-space: nowrap
+}
+
+.tl-kind.is-award {
+    color: var(--white);
+    border-color: #c92b3b80
+}
+
+.courses {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 20px clamp(20px, 6vw, 96px)
+}
+
+.courses-title {
+    margin: 0;
+    font: 700 clamp(21px, 2vw, 27px)/1.1 Barlow, 'Arial Narrow', sans-serif;
+    text-transform: uppercase
+}
+
+.course-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px
+}
+
+.course-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 6px;
+    font: 10px var(--mono);
+    letter-spacing: 1.4px;
+    color: var(--gray)
+}
+
+.course-status i {
+    width: 6px;
+    height: 6px
+}
+
+.course-status .done {
+    background: var(--gray)
+}
+
+/* em andamento: só contorno, para não parecer concluído */
+.course-status .ongoing {
+    border: 1px solid var(--red);
+    border-radius: 50%
+}
+
+.course-list {
+    list-style: none;
+    margin: 0;
+    padding: 0
+}
+
+.course-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft)
+}
+
+.course-list b {
+    display: block;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #dbe2ea
+}
+
+.course-list span {
+    display: block;
+    margin-top: 3px;
+    font: 10px var(--mono);
+    letter-spacing: 1px;
+    color: var(--gray)
+}
+
+.also {
+    margin: 32px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gray)
+}
+
+.also span {
+    margin-right: 14px;
+    font: 10px var(--mono);
+    letter-spacing: 1.4px;
+    color: var(--dim)
+}
+
+/* ---------- 04 · Contato / rodapé ---------- */
+
+.pfoot {
+    display: block;
+    border: 0;
+    padding: clamp(32px, 4vw, 48px) 0 0;
+    font: inherit;
+    letter-spacing: normal;
+    color: var(--white);
+    scroll-margin-top: var(--header)
+}
+
+.foot-top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: end;
+    gap: 28px 48px;
+    padding-bottom: 36px
+}
+
+.foot-name {
+    margin: 14px 0 8px;
+    font: 700 clamp(26px, 2.6vw, 36px)/1 Barlow, 'Arial Narrow', sans-serif;
+    letter-spacing: -.01em
+}
+
+.foot-quote {
+    margin: 0;
+    font-size: 15px;
+    color: var(--gray)
+}
+
+.foot-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    border-top: 1px solid var(--line)
+}
+
+.pfoot .foot-links a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--white);
+    text-decoration: none
+}
+
+.foot-links b {
+    font: 400 11px var(--mono);
+    letter-spacing: 1.2px
+}
+
+.foot-links span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--gray);
+    transition: color .25s
+}
+
+.foot-links i {
+    font-style: normal;
+    color: var(--gray);
+    transition: color .25s, transform .25s
+}
+
+.pfoot .foot-links a:hover,
+.pfoot .foot-links a:focus-visible {
+    color: var(--white)
+}
+
+.foot-links a:hover span,
+.foot-links a:focus-visible span {
+    color: var(--white)
+}
+
+.foot-links a:hover i,
+.foot-links a:focus-visible i {
+    color: var(--red);
+    transform: translateX(2px)
+}
+
+.foot-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    font: 10px var(--mono);
+    letter-spacing: 1px;
+    color: var(--gray)
+}
+
+.foot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px
+}
+
+.pfoot .foot-nav a {
+    padding: 8px 0;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s
+}
+
+.foot-nav a span {
+    color: var(--red)
+}
+
+.pfoot .foot-nav a:hover,
+.pfoot .foot-nav a:focus-visible {
+    color: var(--white);
+    border-bottom-color: var(--red)
+}
+
+/* ---------- Animações de entrada (só com JS e sem movimento reduzido) ---------- */
+
+@media(prefers-reduced-motion:no-preference) {
+    html {
+        scroll-behavior: smooth
+    }
+
+    .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity .7s ease var(--delay, 0s), transform .7s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s)
+    }
+
+    .js .sec-title[data-reveal] {
+        transform: none;
+        clip-path: inset(0 100% 0 0);
+        transition: opacity .3s ease var(--delay, 0s), clip-path .9s cubic-bezier(.6, 0, .2, 1) var(--delay, 0s)
+    }
+
+    .js [data-reveal].is-in {
+        opacity: 1;
+        transform: none;
+        clip-path: inset(0 0 0 0)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .intro-hero .cursor,
+    .scan i,
+    .scroll-cue i::after {
+        animation: none
+    }
+
+    .hint {
+        display: none
+    }
+}
+
+@media(hover:none) {
+    .hint {
+        display: none
+    }
+}
+
+/* telas baixas: só o essencial na primeira dobra */
+@media(max-height:720px) and (min-width:881px) {
+
+    .hint,
+    .scroll-cue {
+        display: none
+    }
+}
+
+/* ---------- Responsivo ---------- */
+
+@media(max-width:1080px) {
+    .pnav {
+        gap: 18px
+    }
+
+    .pnav .back {
+        padding-left: 18px
+    }
+}
+
+@media(max-width:880px) {
+    .pnav a:not(.back) {
+        display: none
+    }
+
+    .pnav .back {
+        padding-left: 0;
+        border-left: 0
+    }
+
+    /* foto no topo, dentro do fluxo; o texto começa sobre o degradê da base dela */
+    .intro-hero {
+        display: block;
+        height: auto
+    }
+
+    .hero-photo {
+        position: relative;
+        width: 100%;
+        height: min(52svh, 540px);
+        z-index: 0
+    }
+
+    .hero-photo img {
+        object-position: 70% 22%
+    }
+
+    .hero-photo::after {
+        background:
+            linear-gradient(0deg, var(--bg) 2%, #10121700 42%),
+            linear-gradient(180deg, #10121766 0%, #10121700 14%)
+    }
+
+    .hero-content {
+        margin-top: -56px;
+        padding-block: 0 40px
+    }
+
+    .no-photo .hero-content {
+        margin-top: 0;
+        padding-top: 40px
+    }
+
+    .name {
+        font-size: clamp(44px, 11vw, 96px)
+    }
+
+    .about-grid,
+    .group,
+    .courses,
+    .foot-top {
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    .foot-top {
+        align-items: start
+    }
+}
+
+@media(max-width:700px) {
+    .pnav .back {
+        font-size: 10px
+    }
+
+    .intro-hero .role {
+        letter-spacing: .6px
+    }
+
+    .hero-desc {
+        font-size: 16px
+    }
+
+    .scroll-cue {
+        margin-top: 24px
+    }
+
+    .facts {
+        margin-top: 24px
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: stretch
+    }
+
+    .btn span {
+        margin-left: auto
+    }
+
+    .g-items,
+    .course-cols,
+    .foot-links {
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    .tl-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 16px
+    }
+
+    .tl-main {
+        grid-column: 1 / -1
+    }
+
+    .tl-kind {
+        grid-row: 1;
+        grid-column: 2;
+        justify-self: end
+    }
+
+    .foot-bottom {
+        flex-direction: column;
+        align-items: flex-start
+    }
+}

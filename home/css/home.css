@@ -1,0 +1,369 @@
+/* Estilos exclusivos da home (index.html). Depende de shared/css/base.css. */
+
+.terminalbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+}
+
+.online,
+.figlabel,
+figcaption,
+.terminal {
+    font: 11px var(--mono);
+    letter-spacing: 1px
+}
+
+.online {
+    color: var(--slate);
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.light {
+    width: 6px;
+    height: 6px;
+    background: var(--slate);
+    border-radius: 50%;
+    box-shadow: 0 0 9px #ced8e39a
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.03fr 1fr;
+    align-items: center;
+    gap: 3%;
+    padding-block: 18px 36px
+}
+
+.intro {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #ced8e3;
+    max-width: 470px;
+    margin: 21px 0 25px
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px
+}
+
+button {
+    cursor: pointer;
+    min-height: 46px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: transparent;
+    color: #ebeef2;
+    border: 1px solid #606f85;
+    font: 12px var(--mono);
+    letter-spacing: .6px
+}
+
+button:first-child {
+    background: var(--accent);
+    color: #f5f5f5;
+    border-color: var(--accent);
+    font-weight: bold
+}
+
+button span {
+    font-size: 17px
+}
+
+button:hover {
+    border-color: var(--slate)
+}
+
+#notice {
+    margin: 0;
+    color: var(--slate);
+    font: 12px/1.5 var(--mono)
+}
+
+#notice:not(:empty) {
+    margin-top: 13px
+}
+
+figure {
+    margin: 0;
+    position: relative;
+    align-self: center;
+    background: radial-gradient(ellipse, #23273033, transparent 68%)
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.2
+}
+
+.figlabel,
+figcaption {
+    font-size: 9px;
+    color: #aab6c6;
+    display: flex;
+    gap: 9px;
+    align-items: center
+}
+
+.figlabel i {
+    width: 16px;
+    height: 1px;
+    background: var(--accent)
+}
+
+figcaption {
+    justify-content: flex-end
+}
+
+.cross,
+figcaption b {
+    color: var(--accent)
+}
+
+figcaption span:last-child {
+    color: var(--slate)
+}
+
+.terminal {
+    position: relative;
+    border: 1px solid var(--line);
+    background: #111318df;
+    letter-spacing: .65px
+}
+
+.terminal:before,
+.terminal:after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-color: #7e8ca1
+}
+
+.terminal:before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid;
+    border-left: 1px solid
+}
+
+.terminal:after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1px solid;
+    border-right: 1px solid
+}
+
+.terminalbar {
+    padding: 9px 17px;
+    border-bottom: 1px solid var(--line);
+    background: #171a20
+}
+
+.terminal h2 {
+    font: 11px var(--mono);
+    letter-spacing: 1.4px;
+    margin: 0
+}
+
+.terminal h2 span {
+    color: var(--accent);
+    margin-right: 8px
+}
+
+.dots {
+    font-size: 8px;
+    color: #6c7b91
+}
+
+.terminal ol {
+    list-style: none;
+    margin: 0;
+    padding: 12px 18px
+}
+
+.terminal li {
+    display: flex;
+    gap: 18px;
+    line-height: 1.85;
+    color: #d4dde7
+}
+
+.terminal time {
+    color: #8495a4
+}
+
+.terminal li:last-child span {
+    color: var(--slate)
+}
+
+@media(max-width:880px) {
+    .hero {
+        gap: 0
+    }
+
+    .buttons {
+        gap: 8px
+    }
+
+    button {
+        padding-inline: 12px
+    }
+
+    .intro {
+        font-size: 15px
+    }
+
+}
+
+@media(max-width:700px) {
+    .online {
+        font-size: 9px
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-block: 5px 22px;
+        gap: 23px
+    }
+
+    .intro {
+        max-width: 510px
+    }
+
+    .buttons {
+        gap: 10px
+    }
+
+    button {
+        font-size: 11px
+    }
+
+    .figlabel,
+    figcaption {
+        font-size: 8px
+    }
+
+    figure {
+        width: min(100%, 410px);
+        justify-self: center
+    }
+
+    .terminal li {
+        font-size: 10px;
+        gap: 10px
+    }
+
+}
+
+@media(max-width:360px) {
+    button {
+        padding-inline: 10px;
+        gap: 7px
+    }
+
+    .terminal ol {
+        padding-inline: 10px
+    }
+}
+
+.boot-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: #101217f7;
+    display: grid;
+    place-items: center;
+    pointer-events: none
+}
+
+.boot-overlay .terminal {
+    width: min(420px, 90%)
+}
+
+@media(max-width:700px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    .profile,
+    figure {
+        min-width: 0
+    }
+}
+
+#mission-window {
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    background: #13151a
+}
+
+#mission-window iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0
+}
+
+body:has(dialog[open]) {
+    overflow: hidden
+}
+
+#profile-window {
+    width: min(480px, 92%);
+    padding: 28px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: #eef0ef
+}
+
+#profile-window h2 {
+    font: 700 36px Barlow, sans-serif;
+    margin: 0
+}
+
+#profile-window p {
+    line-height: 1.65
+}
+
+#profile-window a {
+    color: var(--slate)
+}
+
+#profile-window form {
+    margin-top: 20px
+}
+
+dialog::backdrop {
+    background: #101217dc
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    #mission-window[open] {
+        animation: enter-mission .3s ease-out
+    }
+
+    @keyframes enter-mission {
+        from {
+            opacity: 0
+        }
+
+        to {
+            opacity: 1
+        }
+    }
+}

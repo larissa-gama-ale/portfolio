@@ -1,0 +1,4 @@
+.claude/
+.git/
+.env*
+node_modules/

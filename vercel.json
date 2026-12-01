@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/inicio", "destination": "/", "permanent": true },
+    { "source": "/inicio.html", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/portfolio.html", "destination": "/portfolio", "permanent": true },
+    { "source": "/portfolio/index.html", "destination": "/portfolio", "permanent": true },
+    { "source": "/portfolio/portfolio.html", "destination": "/portfolio", "permanent": true },
+    { "source": "/portfolio/portfolio", "destination": "/portfolio", "permanent": true },
+    { "source": "/game.html", "destination": "/game", "permanent": true },
+    { "source": "/game/index.html", "destination": "/game", "permanent": true },
+    { "source": "/sobre", "destination": "/portfolio#sobre", "permanent": true }
+  ]
+}
