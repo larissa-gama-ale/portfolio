@@ -3,7 +3,7 @@
 const finalLinks = {
   linkedin: "https://www.linkedin.com/in/larissa-gama-alecrim/",
   github: "https://github.com/larissa-gama-ale",
-  blog: "https://cyberlary.blogspot.com/",
+  blog: "https://cyberlary.vercel.app/",
 };
 const finalCopy = {
   briefing: [
