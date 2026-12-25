@@ -1,0 +1,22 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/soc/:slug",
+      "destination": "/artigos/soc/:slug.html"
+    },
+    {
+      "source": "/ciberseguranca/:slug",
+      "destination": "/artigos/ciberseguranca/:slug.html"
+    },
+    {
+      "source": "/analise-de-malware/:slug",
+      "destination": "/artigos/analise-de-malware/:slug.html"
+    },
+    {
+      "source": "/de-n1-para-n1/:slug",
+      "destination": "/artigos/de-n1-para-n1/:slug.html"
+    }
+  ]
+}
+
