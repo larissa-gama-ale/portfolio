@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101217">
+    <meta name="description" content="Do alerta ao primeiro diagnóstico: como separar um falso positivo de um incidente de verdade.">
+    <meta property="og:title" content="O que um analista de SOC faz no primeiro alerta — CyberLary">
+    <meta property="og:description" content="Do alerta ao primeiro diagnóstico: como separar um falso positivo de um incidente de verdade.">
+    <meta property="og:type" content="article">
+    <title>O que um analista de SOC faz no primeiro alerta — CyberLary</title>
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c92b3b' d='m16 2 12 5v9q0 8-12 14Q4 24 4 16V7z'/%3E%3Cpath fill='%23111318' d='m16 8 7 3v5q0 5-7 9-7-4-7-9v-5z'/%3E%3C/svg%3E">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap">
+    <link rel="stylesheet" href="../../css/blog.css">
+    <link rel="stylesheet" href="../css/artigo.css">
+    <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('boot-on')</script>
+    <script defer src="../../js/blog.js"></script>
+</head>
+
+<body>
+    <div class="boot" id="boot" aria-hidden="true">
+        <div class="brand"><svg viewBox="0 0 36 40">
+                <path d="M18 2 33 8v11c0 8-7 14-15 19C10 33 3 27 3 19V8z" />
+                <path d="m10 15 8-4 8 4-8 5zM11 21l7 5 7-5" />
+            </svg><span>CYBER<b>LARY</b></span></div>
+        <div class="term">
+            <div class="term-bar"><span><b>›_</b> BOOT TERMINAL</span><span>● ● ●</span></div>
+            <ol>
+                <li style="animation-delay:.1s"><time>00:00:00</time>INICIALIZANDO BLOG...</li>
+                <li style="animation-delay:.5s"><time>00:00:01</time>CARREGANDO ARTIGOS...</li>
+                <li style="animation-delay:.9s"><time>00:00:02</time>ACESSO LIBERADO.<i class="cur"></i></li>
+            </ol>
+        </div>
+        <div class="load">
+            <div><i></i></div>
+            <p>CARREGANDO</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="wrap bar">
+            <a class="brand" href="#topo" aria-label="Blog CyberLary"><svg viewBox="0 0 36 40" aria-hidden="true">
+                    <path d="M18 2 33 8v11c0 8-7 14-15 19C10 33 3 27 3 19V8z" />
+                    <path d="m10 15 8-4 8 4-8 5zM11 21l7 5 7-5" />
+                </svg><span>CYBER<b>LARY</b></span><em>BLOG</em></a>
+            <nav class="nav" aria-label="Navegação do blog">
+                <a class="back" href="../../index.html#ultimas"><span>‹</span> TODOS OS ARTIGOS</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <article id="topo" class="article">
+            <p class="cat">SOC</p>
+            <h1>O que um analista de SOC faz no primeiro alerta</h1>
+            <p class="meta">DEZ/2026 · 6 MIN DE LEITURA</p>
+            <div class="thumb ph"><img src="../../img/capa-primeiro-alerta.png" alt="SOC faz no primeiro alerta"></div>
+            <!-- Com imagem: <div class="thumb"><img src="../img/primeiro-alerta.jpg" alt="Descrição"></div> -->
+
+            <p><strong>Hello, CyberLoves!</strong> Tudo bem com vocês?</p>
+            <p>Hoje o assunto é aquele momento que dá um frio na barriga de quem está começando: o primeiro alerta na
+                tela. Como sair do "e agora?" até o primeiro diagnóstico, separando um falso positivo de um incidente de
+                verdade?</p>
+            <p>Antes de começar, um combinado sincero de quem está nessa jornada junto com vocês: eu também estou
+                aprendendo e evoluindo na área. Tudo o que trouxe aqui veio das dicas que anotei nas aulas e no curso —
+                e a ideia é ir refinando e atualizando este blog conforme eu for ganhando cada vez mais experiência
+                prática no dia a dia.</p>
+            <p>Bora destrinchar esse primeiro passo juntos!</p>
+
+            <h2>1. Respirar e entender o que disparou</h2>
+            <p>O primeiro instinto quando um alerta aparece é querer resolver tudo em dez segundos. Não precisa. Antes
+                de sair bloqueando IP ou reiniciando máquina, leia o alerta com calma e responda:</p>
+            <ul>
+                <li><strong>Qual ferramenta gerou?</strong> Veio do EDR, do firewall, do servidor de login (IdP) ou do
+                    antivírus?</li>
+                <li><strong>Qual regra foi acionada?</strong> Foi uma falha de login em massa, um comando suspeito no
+                    terminal ou uma alteração incomum de arquivos?</li>
+                <li><strong>Quem e onde?</strong> Qual usuário, hostname e IP estão envolvidos?</li>
+            </ul>
+
+            <h2>2. Inteligência emocional: você também vai atuar como suporte</h2>
+            <p>Principalmente quando a gente está no nível júnior/N1, a rotina não é só olhar alertas silenciosos na
+                tela — você também vai lidar direto com pessoas. E é muito comum chegar um colaborador ou funcionário
+                desesperado dizendo: "O sistema caiu! Eu não estou conseguindo acesso!".</p>
+            <p>Nessa hora, manter a calma é uma habilidade técnica tanto quanto saber ler um log. Não adianta prometer
+                "pode deixar que eu vou resolver" se você ainda nem sabe onde está a indisponibilidade. O seu papel ali
+                é trazer lucidez no meio do pânico, acolher a pessoa e fazer as perguntas certas para entender o cenário
+                de verdade:</p>
+            <ul>
+                <li><strong>O que exatamente não está funcionando?</strong> É um sistema específico, a rede inteira, o
+                    login ou só uma pasta compartilhada?</li>
+                <li><strong>Quando começou?</strong> Você notou o horário exato ou recebeu alguma mensagem/erro
+                    diferente na tela?</li>
+                <li><strong>É só com você ou mais alguém da equipe?</strong> Isso já ajuda a entender se é um problema
+                    isolado na estação ou algo maior.</li>
+                <li><strong>Houve alguma ação antes?</strong> Você clicou em algum link, abriu um anexo, atualizou a
+                    senha ou recebeu algum aviso estranho?</li>
+            </ul>
+            <p>Com essas respostas em mãos, você consegue agir com clareza — e, se precisar escalar para o N2, entrega
+                uma riqueza de informações que realmente reduz o tempo de resposta em vez de passar um chamado vazio.
+            </p>
+
+            <h2>3. Separando falso positivo de incidente de verdade</h2>
+            <p>Nem todo alerta é um ataque. Muitas vezes, é uma atualização legítima, um script de TI ou um scan
+                autorizado. Para fazer essa triagem sem chutar, vale seguir quatro verificações diretas:</p>
+            <div class="tbl">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Verificação</th>
+                            <th>Pergunta-chave</th>
+                            <th>O que indica falso positivo</th>
+                            <th>O que indica incidente real</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Contexto</td>
+                            <td>Isso era esperado?</td>
+                            <td>Janela de manutenção, script conhecido da equipe ou teste autorizado.</td>
+                            <td>Nenhuma mudança planejada, horário fora do padrão do usuário.</td>
+                        </tr>
+                        <tr>
+                            <td>Origem e destino</td>
+                            <td>Quem falou com quem?</td>
+                            <td>IP interno confiável, domínio corporativo conhecido.</td>
+                            <td>IP externo suspeito, geolocalização incomum ou domínio recém-criado.</td>
+                        </tr>
+                        <tr>
+                            <td>Comportamento</td>
+                            <td>O que aconteceu logo depois?</td>
+                            <td>Evento isolado, sem repetição ou impacto.</td>
+                            <td>Múltiplas tentativas, execução de comandos ofuscados ou acesso a vários hosts.</td>
+                        </tr>
+                        <tr>
+                            <td>Impacto</td>
+                            <td>Algo foi alterado ou exposto?</td>
+                            <td>Bloqueado antes de executar, sem criação de conta ou troca de senha.</td>
+                            <td>Login bem-sucedido sem MFA, arquivo criptografado ou persistência criada.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>4. Chegar ao primeiro diagnóstico (e tomar a decisão)</h2>
+            <p>Depois de cruzar essas informações, o analista de SOC fecha o primeiro diagnóstico em três caminhos
+                possíveis:</p>
+            <ul>
+                <li><strong>Falso positivo (FP):</strong> a regra disparou por engano em uma atividade legítima. Você
+                    documenta o motivo, fecha o alerta e, se for recorrente, sinaliza para ajudar a afinar a regra
+                    depois.</li>
+                <li><strong>Verdadeiro positivo benigno:</strong> a atividade realmente aconteceu (por exemplo, alguém
+                    da TI usou uma ferramenta de diagnóstico), mas não é maliciosa. Registra a confirmação e encerra.
+                </li>
+                <li><strong>Incidente confirmado (ou suspeita forte):</strong> há sinais reais de ameaça. Aqui a
+                    prioridade vira preservar evidências e escalar (ou conter, se estiver no seu nível de permissão),
+                    passando o caso organizado para quem for assumir a próxima etapa.</li>
+            </ul>
+
+            <h2>5. O básico bem feito no registro</h2>
+            <p>Independentemente da decisão, sempre deixe o histórico limpo no chamado:</p>
+            <ul>
+                <li>Horário do alerta e do primeiro evento encontrado.</li>
+                <li>Ativos e contas envolvidas (IP, hostname e usuário).</li>
+                <li>O que você verificou e o que o colaborador relatou (sem colar senhas ou tokens em texto aberto).
+                </li>
+                <li>Conclusão clara: por que fechou ou por que escalou.</li>
+            </ul>
+
+            <h2>Referências técnicas</h2>
+            <ul>
+                <li><strong>IBSEC</strong> — Base de estudos do curso de Defesa Cibernética.</li>
+                <li><strong>MITRE ATT&amp;CK</strong> — Para reconhecer padrões de comportamento e técnicas de ataque.
+                </li>
+                <li><strong>NIST SP 800-61</strong> — Diretrizes de detecção, triagem e resposta a incidentes.</li>
+                <li><strong>CERT</strong> — Boas práticas de operação de SOC e registro de evidências.</li>
+            </ul>
+
+            <div class="sign">
+                <p>Obrigada demais por ler até aqui! Espero que esse guia ajude você a encarar o primeiro alerta com mais
+                    calma e clareza — e, como eu disse lá em cima, conforme eu for vivendo mais na prática, volto aqui
+                    para deixar esse conteúdo ainda mais completo.</p>
+                <p>Um beijo, <strong>CyberLoves</strong>. Até a próxima.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 LARISSA GAMA ALECRIM</span>
+            <span class="fnav">
+                <a href="https://larissagama.vercel.app/portfolio/"><span>‹</span> VOLTAR AO PORTFÓLIO</a>
+               
+          <a href="https://larissagama.vercel.app/game"
+            >JOGAR OPERATION BLACKOUT <span>›_</span></a
+          >
+            </span>
+        </div>
+    </footer>
+</body>
+
+</html>

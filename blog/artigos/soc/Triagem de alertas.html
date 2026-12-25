@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101217">
+    <meta name="description" content="Um roteiro simples de triagem de alertas para quem está começando no SOC.">
+    <meta property="og:title" content="Triagem de alertas: por onde começar — CyberLary">
+    <meta property="og:description" content="Um roteiro simples para priorizar o que olhar primeiro na fila de alertas.">
+    <meta property="og:type" content="article">
+    <title>Triagem de alertas: por onde começar — CyberLary</title>
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c92b3b' d='m16 2 12 5v9q0 8-12 14Q4 24 4 16V7z'/%3E%3Cpath fill='%23111318' d='m16 8 7 3v5q0 5-7 9-7-4-7-9v-5z'/%3E%3C/svg%3E">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap">
+    <link rel="stylesheet" href="../../css/blog.css">
+    <link rel="stylesheet" href="../css/artigo.css">
+    <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('boot-on')</script>
+    <script defer src="../../js/blog.js"></script>
+</head>
+
+<body>
+    <div class="boot" id="boot" aria-hidden="true">
+        <div class="brand"><svg viewBox="0 0 36 40">
+                <path d="M18 2 33 8v11c0 8-7 14-15 19C10 33 3 27 3 19V8z" />
+                <path d="m10 15 8-4 8 4-8 5zM11 21l7 5 7-5" />
+            </svg><span>CYBER<b>LARY</b></span></div>
+        <div class="term">
+            <div class="term-bar"><span><b>›_</b> BOOT TERMINAL</span><span>● ● ●</span></div>
+            <ol>
+                <li style="animation-delay:.1s"><time>00:00:00</time>INICIALIZANDO BLOG...</li>
+                <li style="animation-delay:.5s"><time>00:00:01</time>CARREGANDO ARTIGOS...</li>
+                <li style="animation-delay:.9s"><time>00:00:02</time>ACESSO LIBERADO.<i class="cur"></i></li>
+            </ol>
+        </div>
+        <div class="load">
+            <div><i></i></div>
+            <p>CARREGANDO</p>
+        </div>
+    </div>
+
+    <header>
+        <div  class="wrap bar">
+            <a class="brand"  href="#topo" aria-label="Blog CyberLary"><svg viewBox="0 0 36 40" aria-hidden="true">
+                    <path d="M18 2 33 8v11c0 8-7 14-15 19C10 33 3 27 3 19V8z" />
+                    <path d="m10 15 8-4 8 4-8 5zM11 21l7 5 7-5" />
+                </svg><span>CYBER<b>LARY</b></span><em>BLOG</em></a>
+            <nav class="nav" aria-label="Navegação do blog">
+                <a class="back" href="../../index.html#ultimas"><span>‹</span> TODOS OS ARTIGOS</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <article id="topo" class="article">
+            <p class="cat">SOC</p>
+            <h1>Triagem de alertas: por onde começar</h1>
+            <p class="meta">MISSÃO 01 · 5 MIN · DEZ/2026</p>
+            <div class="thumb ph"><img src="../../img/capa-triagem-de-alertas.png" alt=""></div>
+            <!-- Com imagem: <div class="thumb"><img src="../img/triagem.jpg" alt="Descrição"></div> -->
+
+            <p><strong>Hello, CyberLoves!</strong> Tudo bem com vocês?</p>
+            <p>Hoje o papo é de <strong>N1 para N1</strong>: bem direto, sem complicar e feito para ajudar quem está
+                começando (ou quer deixar a rotina na fila de alertas mais leve e organizada). Afinal, quando a gente
+                entra em um SOC e vê um monte de alerta piscando na tela, dá mesmo aquele friozinho na barriga e saber
+                exatamente por onde começar faz toda a diferença.</p>
+            <p>Bora simplificar esse processo juntos!</p>
+
+            <h2>1. Não olhe só a cor do alerta: entenda o risco real</h2>
+            <p>Uma das maiores armadilhas no começo é confiar cegamente na etiqueta de "Alto", "Médio" ou "Baixo" da
+                ferramenta. Um alerta médio em um servidor super importante pode ser muito mais urgente do que um alerta
+                alto em um computador de testes.</p>
+            <p>Antes de clicar no primeiro da fila, faça três perguntas rápidas:</p>
+            <ul>
+                <li><strong>Onde aconteceu?</strong> É um servidor de login, banco de dados, backup ou sistema
+                    financeiro? Então vai para o topo da lista.</li>
+                <li><strong>Quem está envolvido?</strong> Se for conta de administrador, conta de serviço ou alguém com
+                    muito privilégio, a atenção precisa ser imediata.</li>
+                <li><strong>Está exposto?</strong> Máquinas abertas para a internet ou conectadas a VPN/terceiros correm
+                    mais risco do que aquelas isoladas na rede interna.</li>
+            </ul>
+
+            <h2>2. Roteiro simples de triagem em 4 passos</h2>
+            <div class="tbl">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Passo</th>
+                            <th>O que você se pergunta</th>
+                            <th>O que olhar na prática</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Contexto</td>
+                            <td>Isso é real ou algo esperado?</td>
+                            <td>De qual ferramenta veio (EDR, firewall, login), se já aconteceu antes nessa máquina e
+                                se tinha alguma manutenção ou scan autorizado no horário.</td>
+                        </tr>
+                        <tr>
+                            <td>2. Pistas (observáveis)</td>
+                            <td>O que exatamente disparou o alerta?</td>
+                            <td>IP de origem e destino, nome/hash do arquivo, comando que foi executado, localização
+                                do login e se houve muito volume de tentativas.</td>
+                        </tr>
+                        <tr>
+                            <td>3. Alcance</td>
+                            <td>Está só aqui ou em mais lugares?</td>
+                            <td>Procure rapidamente se esse mesmo IP, usuário ou arquivo apareceu em outros
+                                computadores nos últimos minutos ou horas.</td>
+                        </tr>
+                        <tr>
+                            <td>4. Decisão</td>
+                            <td>Fecho ou passo para frente?</td>
+                            <td>Se for alarme falso ou atividade normal, documente o motivo e feche. Se for suspeito
+                                de verdade, escale na hora com tudo anotado.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>3. Sinais que pedem prioridade imediata</h2>
+            <p>Alguns comportamentos não podem esperar no fim da fila:</p>
+            <ul>
+                <li><strong>Problemas de login:</strong> várias tentativas erradas seguidas de um acesso bem-sucedido,
+                    login de um lugar estranho sem MFA ou criação de usuário novo do nada.</li>
+                <li><strong>Comandos esquisitos:</strong> programas comuns do Windows/Linux abrindo telas de comando
+                    (<code>cmd</code>, <code>powershell</code>, <code>bash</code>) com textos embaralhados ou
+                    codificados.</li>
+                <li><strong>Tentativa de se esconder:</strong> alguém tentando desligar o antivírus/EDR, apagar logs ou
+                    criar tarefas agendadas desconhecidas.</li>
+                <li><strong>Movimentação e impacto:</strong> uma máquina tentando acessar várias outras ao mesmo tempo
+                    (via SMB, RDP, SSH) ou um monte de arquivos sendo alterados/renomeados de repente.</li>
+            </ul>
+
+            <h2>4. Como passar o bastão direitinho (N1 → N2)</h2>
+            <p>Ajudar o próximo analista é uma das melhores qualidades de um bom N1. Sempre que for escalar um caso,
+                deixe registrado o básico bem feito:</p>
+            <ul>
+                <li><strong>Horário:</strong> quando o evento começou e quando o alerta apareceu.</li>
+                <li><strong>Quem e onde:</strong> nome da máquina, IP e usuário envolvido.</li>
+                <li><strong>O que você encontrou:</strong> os dados e observáveis que coletou (só cuidado para nunca
+                    colar senhas ou tokens abertos no chamado!).</li>
+                <li><strong>Por que você escalou:</strong> um resumo curto explicando o que chamou a sua atenção.</li>
+            </ul>
+
+            <h2>Referências técnicas</h2>
+            <ul>
+                <li><strong>IBSEC</strong> — Base de estudos do curso de Defesa Cibernética.</li>
+                <li><strong>MITRE ATT&amp;CK</strong> — Para entender como os atacantes agem na prática.</li>
+                <li><strong>NIST SP 800-61</strong> — Boas práticas de detecção, triagem e resposta a incidentes.</li>
+                <li><strong>CERT</strong> — Orientações sobre rotina de SOC e registro de evidências.</li>
+            </ul>
+
+            <div class="sign">
+                <p>Obrigada demais por ler até aqui! Espero que esse roteiro ajude você a encarar a fila de alertas com
+                    muito mais calma e segurança.</p>
+                <p>Um beijo, <strong>CyberLoves</strong>. Até a próxima.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 LARISSA GAMA ALECRIM</span>
+            <span class="fnav">
+                <a href="https://larissagama.vercel.app/portfolio/"><span>‹</span> VOLTAR AO PORTFÓLIO</a>
+             
+          <a href="https://larissagama.vercel.app/game"
+            >JOGAR OPERATION BLACKOUT <span>›_</span></a
+          >
+            </span>
+        </div>
+    </footer>
+</body>
+
+</html>

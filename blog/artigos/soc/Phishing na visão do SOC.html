@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101217" />
+    <meta
+      name="description"
+      content="Passo a passo simples e seguro para investigar um e-mail suspeito e decidir se ele vira um incidente."
+    />
+    <meta
+      property="og:title"
+      content="Phishing na visão do SOC: como analisar um e-mail suspeito — CyberLary"
+    />
+    <meta
+      property="og:description"
+      content="O passo a passo para investigar um e-mail suspeito e decidir se é um incidente."
+    />
+    <meta property="og:type" content="article" />
+    <title>
+      Phishing na visão do SOC: como analisar um e-mail suspeito — CyberLary
+    </title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c92b3b' d='m16 2 12 5v9q0 8-12 14Q4 24 4 16V7z'/%3E%3Cpath fill='%23111318' d='m16 8 7 3v5q0 5-7 9-7-4-7-9v-5z'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap"
+    />
+    <link rel="stylesheet" href="../../css/blog.css" />
+    <link rel="stylesheet" href="../css/artigo.css" />
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("boot-on");
+    </script>
+    <script defer src="../../js/blog.js"></script>
+  </head>
+
+  <body>
+    <div class="boot" id="boot" aria-hidden="true">
+      <div class="brand">
+        <svg viewBox="0 0 36 40">
+          <path d="M18 2 33 8v11c0 8-7 14-15 19C10 33 3 27 3 19V8z" />
+          <path d="m10 15 8-4 8 4-8 5zM11 21l7 5 7-5" /></svg
+        ><span>CYBER<b>LARY</b></span>
+      </div>
+      <div class="term">
+        <div class="term-bar">
+          <span><b>›_</b> BOOT TERMINAL</span><span>● ● ●</span>
+        </div>
+        <ol>
+          <li style="animation-delay: 0.1s">
+            <time>00:00:00</time>INICIALIZANDO BLOG...
+          </li>
+          <li style="animation-delay: 0.5s">
+            <time>00:00:01</time>CARREGANDO ARTIGOS...
+          </li>
+          <li style="animation-delay: 0.9s">
+            <time>00:00:02</time>ACESSO LIBERADO.<i class="cur"></i>
+          </li>
+        </ol>
+      </div>
+      <div class="load">
+        <div><i></i></div>
+        <p>CARREGANDO</p>
+      </div>
+    </div>
+
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#topo" aria-label="Blog CyberLary"
+          ><svg viewBox="0 0 36 40" aria-hidden="true">
+            <path d="M18 2 33 8v11c0 8-7 14-15 19C10 33 3 27 3 19V8z" />
+            <path d="m10 15 8-4 8 4-8 5zM11 21l7 5 7-5" /></svg
+          ><span>CYBER<b>LARY</b></span
+          ><em>BLOG</em></a
+        >
+        <nav class="nav" aria-label="Navegação do blog">
+          <a class="back" href="../../index.html#ultimas"
+            ><span>‹</span> TODOS OS ARTIGOS</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article id="topo" class="article">
+        <p class="cat">SOC</p>
+        <h1>Phishing na visão do SOC: como analisar um e-mail suspeito</h1>
+        <p class="meta">MISSÃO 03 · 4 MIN · DEZ/2026</p>
+        <div class="thumb ph">
+          <img src="../../img/capa-phishing-no-soc.png" alt="" />
+        </div>
+        <!-- Com imagem: <div class="thumb"><img src="../img/phishing.jpg" alt="Descrição"></div> -->
+
+        <p><strong>Hello, Cyberlovers!</strong> Tudo bem com vocês?</p>
+        <p>
+          Se tem uma coisa que chega todo santo dia na fila do N1 é o famoso:
+          "Recebi esse e-mail aqui, é golpe?". E a verdade é que analisar
+          phishing sem sair clicando em nada é uma das habilidades mais
+          importantes do dia a dia de um SOC.
+        </p>
+        <p>
+          Bora ver, de N1 para N1, um passo a passo simples e seguro para
+          investigar um e-mail suspeito e decidir se ele vira um incidente de
+          verdade!
+        </p>
+
+        <h2>1. Regra de ouro antes de começar</h2>
+        <p>
+          <strong
+            >Nunca clique em links nem baixe anexos na sua máquina de
+            trabalho.</strong
+          >
+          Sempre analise o e-mail em modo texto, cabeçalho (header) ou em um
+          ambiente isolado (sandbox). E, se alguém já tiver clicado, a
+          prioridade muda na hora: não é mais só triagem de e-mail, é
+          verificação de endpoint e conta!
+        </p>
+
+        <h2>2. O passo a passo da investigação em 4 etapas</h2>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Etapa</th>
+                <th>O que você se pergunta</th>
+                <th>O que olhar na prática</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Remetente e cabeçalho</td>
+                <td>Quem mandou é mesmo quem diz ser?</td>
+                <td>
+                  Compare o nome exibido com o endereço real (From vs Reply-To),
+                  confira se há erros de digitação no domínio (ex.:
+                  <code>m1crosoft.com</code>) e olhe os resultados de SPF, DKIM
+                  e DMARC no cabeçalho.
+                </td>
+              </tr>
+              <tr>
+                <td>2. Corpo e contexto</td>
+                <td>O texto faz sentido ou tenta gerar pressa?</td>
+                <td>
+                  Procure sinais de engenharia social: urgência extrema ("sua
+                  conta será bloqueada em 2 horas"), pedidos fora do padrão
+                  (troca de senha, PIX, boleto), saudações genéricas ou erros de
+                  escrita.
+                </td>
+              </tr>
+              <tr>
+                <td>3. Links e anexos</td>
+                <td>Para onde isso leva de verdade?</td>
+                <td>
+                  Passe o mouse (ou extraia a URL) sem clicar para ver o domínio
+                  real, fique atento a encurtadores de link e verifique a
+                  reputação de URLs, IPs e hashes de anexos (em ferramentas de
+                  threat intelligence). Fique de olho em extensões duplas
+                  (<code>.pdf.exe</code>) ou arquivos compactados com senha.
+                </td>
+              </tr>
+              <tr>
+                <td>4. Alcance no ambiente</td>
+                <td>Só essa pessoa recebeu ou mais gente?</td>
+                <td>
+                  Pesquise nos logs de e-mail pelo mesmo remetente, assunto,
+                  link ou anexo nas últimas horas para saber quantas caixas
+                  foram atingidas e se alguém clicou ou respondeu.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="shot">
+          <div class="thumb ph">
+            <img src="../../img/email-suspeito-phishing.png" alt="" />
+          </div>
+          <figcaption>Exemplo de email suspeito</figcaption>
+        </figure>
+
+        <h2>3. Como decidir: é spam, phishing ou incidente?</h2>
+        <ul>
+          <li>
+            <strong>Spam / Marketing indesejado:</strong> e-mail chato, sem
+            intenção maliciosa clara, sem link suspeito ou tentativa de roubo de
+            credencial. Geralmente basta bloquear/marcar como spam e encerrar.
+          </li>
+          <li>
+            <strong>Phishing bloqueado (sem interação):</strong> o e-mail é
+            claramente malicioso, mas ninguém clicou, não abriu anexo e não
+            digitou senha. Bloqueie o remetente/URL/domínio, remova das outras
+            caixas e registre o caso.
+          </li>
+          <li>
+            <strong>Incidente confirmado (houve interação):</strong> alguém
+            clicou no link, abriu o anexo ou informou credenciais. Escale
+            imediatamente para contenção: peça reset de senha, revogue sessões
+            ativas, verifique alertas no EDR da máquina e acompanhe logins
+            suspeitos.
+          </li>
+        </ul>
+
+        <h2>4. O que anotar no chamado antes de encerrar ou escalar</h2>
+        <ul>
+          <li>
+            <strong>Dados do e-mail:</strong> remetente real, Reply-To, assunto,
+            data/hora e destinatários afetados.
+          </li>
+          <li>
+            <strong>Resultado das verificações:</strong> SPF/DKIM/DMARC,
+            URLs/domínios e hashes analisados (defangados, ex.:
+            <code>hxxps://site-suspeito[.]com</code>).
+          </li>
+          <li>
+            <strong>Interação:</strong> se o usuário clicou, baixou ou enviou
+            alguma informação.
+          </li>
+          <li>
+            <strong>Ação tomada:</strong> bloqueio realizado, remoção de
+            mensagens e se houve escalonamento para N2.
+          </li>
+        </ul>
+
+        <h2>Referências técnicas</h2>
+        <ul>
+          <li>
+            <strong>IBSEC</strong> — Base de estudos do curso de Defesa
+            Cibernética.
+          </li>
+          <li>
+            <strong>MITRE ATT&amp;CK</strong> — Técnica de Phishing (T1566) e
+            acesso inicial.
+          </li>
+          <li>
+            <strong>NIST SP 800-61</strong> — Diretrizes de análise, contenção e
+            resposta a incidentes.
+          </li>
+          <li>
+            <strong>CERT</strong> — Boas práticas de investigação de e-mails
+            maliciosos e preservação de evidências.
+          </li>
+        </ul>
+
+        <div class="sign">
+          <p>
+            Obrigada demais por ler até aqui! Espero que esse roteiro deixe a
+            análise de e-mails suspeitos muito mais tranquila e segura na sua
+            rotina.
+          </p>
+          <p>Um beijo, <strong>CyberLoves</strong>. Até a próxima.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 LARISSA GAMA ALECRIM</span>
+        <span class="fnav">
+          <a href="https://larissagama.vercel.app/portfolio/"
+            ><span>‹</span> VOLTAR AO PORTFÓLIO</a
+          >
+
+          <a href="https://larissagama.vercel.app/game"
+            >JOGAR OPERATION BLACKOUT <span>›_</span></a
+          >
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

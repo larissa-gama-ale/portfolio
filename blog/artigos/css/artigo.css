@@ -1,0 +1,104 @@
+/* Estilos extras das páginas de artigo (usado junto com blog.css) */
+.article .cat {
+  margin: 0 0 10px;
+  font: 11px var(--mono);
+  letter-spacing: 1.4px;
+  color: var(--red);
+}
+.article .meta {
+  margin: 12px 0 0;
+  font: 10px var(--mono);
+  letter-spacing: 1.2px;
+  color: var(--gray);
+}
+.article .sub {
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--gray);
+}
+.article h2 {
+  margin: 48px 0 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.article strong {
+  color: var(--white);
+  font-weight: 500;
+}
+.article ul,
+.article ol {
+  margin: 0 0 24px;
+}
+.article li {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.article ul li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  font: 13px var(--mono);
+  color: var(--red);
+}
+.article code {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font: 13px var(--mono);
+  color: var(--white);
+}
+.article .sign {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* Tabelas */
+.tbl {
+  margin: 24px 0 28px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+.tbl table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.tbl th {
+  padding: 12px 14px;
+  text-align: left;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  font: 400 10px var(--mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.tbl td {
+  padding: 14px;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+}
+.tbl tbody tr:first-child td {
+  border-top: 0;
+}
+.tbl td:first-child {
+  min-width: 130px;
+  color: var(--white);
+  font-weight: 500;
+}
+.tbl td code {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+

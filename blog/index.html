@@ -69,7 +69,7 @@
 
     <header>
       <div class="wrap bar">
-        <a class="brand" href="/" aria-label="Blog Cyber Defense"
+        <a class="brand" href="#topo" aria-label="Blog Cyber Defense"
           ><svg viewBox="0 0 36 40" aria-hidden="true">
             <path d="M18 2 33 8v11c0 8-7 14-15 19C10 33 3 27 3 19V8z" />
             <path d="m10 15 8-4 8 4-8 5zM11 21l7 5 7-5" /></svg
@@ -79,12 +79,14 @@
         <nav class="nav" aria-label="Navegação do blog">
           <a href="#posts">ARTIGOS</a>
           <a href="#cyberlove">CYBERLOVERS</a>
-          <a class="back" href="https://larissagama.vercel.app/"><span>‹</span> PORTFÓLIO</a>
+          <a class="back" href="https://larissagama.vercel.app/"
+            ><span>‹</span> PORTFÓLIO</a
+          >
         </nav>
       </div>
     </header>
 
-    <main class="wrap">
+    <main id="topo" class="wrap">
       <!-- Início -->
       <section class="hero">
         <div class="hero-grid">
@@ -177,7 +179,9 @@
 
         <!-- Artigo em destaque (troque a imagem e os textos) -->
         <article class="card featured">
-          <div class="thumb ph"><span>IMAGEM DE DESTAQUE 16:10</span></div>
+          <div class="thumb ph">
+            <img src="img/capa-primeiro-alerta.png" alt="" />
+          </div>
           <!-- Com imagem: <div class="thumb"><img src="img/destaque.jpg" alt="Descrição"></div> -->
           <div>
             <p class="cat">MISSÃO EM DESTAQUE · SOC</p>
@@ -219,30 +223,12 @@
 
         <ul class="grid">
           <!-- Para cada novo artigo, copie um <li> e troque data-cat: ciber, soc, n1 ou malware -->
-          <li data-cat="soc">
-            <article class="card post">
-              <div class="thumb ph"><span>IMAGEM 16:10</span></div>
-              <div class="post-body">
-                <p class="cat">SOC</p>
-                <h3>
-                  <a href="artigos/soc/Triagem de alertas.html"
-                    >Triagem de alertas: por onde começar</a
-                  >
-                </h3>
-                <p class="meta">MISSÃO 01 · 5 MIN · 00 DEZ</p>
-                <p class="excerpt">
-                  Um roteiro simples para priorizar o que olhar primeiro na fila
-                  de alertas.
-                </p>
-                <a class="btn" href="artigos/soc/Triagem de alertas.html"
-                  ><i></i>LER ARTIGO <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </article>
-          </li>
+
           <li data-cat="ciber">
             <article class="card post">
-              <div class="thumb ph"><span>IMAGEM 16:10</span></div>
+              <div class="thumb ph">
+                <img src="img/capa-resposta-a-incidentes.png" alt="" />
+              </div>
               <div class="post-body">
                 <p class="cat">CIBERSEGURANÇA</p>
                 <h3>
@@ -266,7 +252,9 @@
           </li>
           <li data-cat="soc">
             <article class="card post">
-              <div class="thumb ph"><span>IMAGEM 16:10</span></div>
+              <div class="thumb ph">
+                <img src="img/capa-phishing-no-soc.png" alt="" />
+              </div>
               <div class="post-body">
                 <p class="cat">SOC</p>
                 <h3>
@@ -281,6 +269,30 @@
                   se é um incidente.
                 </p>
                 <a class="btn" href="artigos/soc/Phishing na visão do SOC.html"
+                  ><i></i>LER ARTIGO <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </article>
+          </li>
+
+          <li data-cat="soc">
+            <article class="card post">
+              <div class="thumb ph">
+                <img src="img/capa-triagem-de-alertas.png" alt="" />
+              </div>
+              <div class="post-body">
+                <p class="cat">SOC</p>
+                <h3>
+                  <a href="artigos/soc/Triagem de alertas.html"
+                    >Triagem de alertas: por onde começar</a
+                  >
+                </h3>
+                <p class="meta">MISSÃO 01 · 5 MIN · 00 DEZ</p>
+                <p class="excerpt">
+                  Um roteiro simples para priorizar o que olhar primeiro na fila
+                  de alertas.
+                </p>
+                <a class="btn" href="artigos/soc/Triagem de alertas.html"
                   ><i></i>LER ARTIGO <span aria-hidden="true">↗</span></a
                 >
               </div>
@@ -324,9 +336,28 @@
               larissa-gama-alecrim</span
             ><i>↗</i></a
           >
-          <a href="#"><b>INSTAGRAM</b><span>○ em breve</span><i>↗</i></a>
-          <a href="#"><b>TIKTOK</b><span>○ em breve</span><i>↗</i></a>
-          <a href="#"><b>YOUTUBE</b><span>○ em breve</span><i>↗</i></a>
+          <a
+            href="https://www.instagram.com/cyberlary_oficial?gwpx=ZDNkZThhbmpmc25h"
+            ><b>INSTAGRAM</b
+            ><span
+              ><em class="live" style="font-style: normal">●</em>
+              cyberlary_oficial</span
+            ><i>↗</i></a
+          >
+          <a href="https://www.youtube.com/@CyberLary"
+            ><b>YOUTUBE</b
+            ><span
+              ><em class="live" style="font-style: normal">●</em>
+              cyberlary</span
+            ><i>↗</i></a
+          >
+          <a href="tiktok.com/@cyberlary_oficial"
+            ><b>TIKTOK</b
+            ><span
+              ><em class="live" style="font-style: normal">●</em>
+              cyberlary_oficial</span
+            ><i>↗</i></a
+          >
         </div>
       </section>
     </main>

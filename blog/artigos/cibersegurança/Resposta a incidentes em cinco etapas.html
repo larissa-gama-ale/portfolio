@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101217" />
+    <meta
+      name="description"
+      content="Resposta a incidentes em cinco etapas: preparação, contenção e lições aprendidas no caso Operation Blackout."
+    />
+    <meta
+      property="og:title"
+      content="Resposta a incidentes em cinco etapas — CyberLary"
+    />
+    <meta
+      property="og:description"
+      content="Preparação, contenção e lições aprendidas no caso Operation Blackout."
+    />
+    <meta property="og:type" content="article" />
+    <title>Resposta a incidentes em cinco etapas — CyberLary</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c92b3b' d='m16 2 12 5v9q0 8-12 14Q4 24 4 16V7z'/%3E%3Cpath fill='%23111318' d='m16 8 7 3v5q0 5-7 9-7-4-7-9v-5z'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap"
+    />
+    <link rel="stylesheet" href="../../css/blog.css" />
+    <link rel="stylesheet" href="../css/artigos.css" />
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("boot-on");
+    </script>
+    <script defer src="../../js/blog.js"></script>
+  </head>
+
+  <body>
+    <div class="boot" id="boot" aria-hidden="true">
+      <div class="brand">
+        <svg viewBox="0 0 36 40">
+          <path d="M18 2 33 8v11c0 8-7 14-15 19C10 33 3 27 3 19V8z" />
+          <path d="m10 15 8-4 8 4-8 5zM11 21l7 5 7-5" /></svg
+        ><span>CYBER<b>LARY</b></span>
+      </div>
+      <div class="term">
+        <div class="term-bar">
+          <span><b>›_</b> BOOT TERMINAL</span><span>● ● ●</span>
+        </div>
+        <ol>
+          <li style="animation-delay: 0.1s">
+            <time>00:00:00</time>INICIALIZANDO BLOG...
+          </li>
+          <li style="animation-delay: 0.5s">
+            <time>00:00:01</time>CARREGANDO ARTIGOS...
+          </li>
+          <li style="animation-delay: 0.9s">
+            <time>00:00:02</time>ACESSO LIBERADO.<i class="cur"></i>
+          </li>
+        </ol>
+      </div>
+      <div class="load">
+        <div><i></i></div>
+        <p>CARREGANDO</p>
+      </div>
+    </div>
+
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#topo" aria-label="Blog CyberLary"
+          ><svg viewBox="0 0 36 40" aria-hidden="true">
+            <path d="M18 2 33 8v11c0 8-7 14-15 19C10 33 3 27 3 19V8z" />
+            <path d="m10 15 8-4 8 4-8 5zM11 21l7 5 7-5" /></svg
+          ><span>CYBER<b>LARY</b></span
+          ><em>BLOG</em></a
+        >
+        <nav class="nav" aria-label="Navegação do blog">
+          <a class="back" href="../../index.html#ultimas"
+            ><span>‹</span> TODOS OS ARTIGOS</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article id="topo" class="article">
+        <p class="cat">CIBERSEGURANÇA</p>
+        <h1>Resposta a incidentes em cinco etapas</h1>
+        <p class="sub">
+          Preparação, contenção e lições aprendidas no caso Operation Blackout
+        </p>
+        <p class="meta">MISSÃO 02 · 7 MIN · DEZ/2026</p>
+        <div class="thumb ph">
+          <img src="../../img/capa-resposta-a-incidentes.png" alt="" />
+        </div>
+        <!-- Com imagem: <div class="thumb"><img src="../img/resposta.jpg" alt="Descrição"></div> -->
+
+        <p><strong>Hello, CyberLoves!</strong> Tudo bem com vocês? 💕</p>
+        <p>
+          Hoje eu trouxe um post bem especial para gente conversar, de um jeito
+          leve e direto ao ponto, sobre algo que todo mundo da área vive (ou vai
+          viver um dia): resposta a incidentes. E para não ficar só na teoria,
+          vamos usar o caso da minha simulação
+          <strong>Operation Blackout</strong>, conectando o que acontece por
+          trás dos panos com os conceitos de SOC, MITRE ATT&amp;CK, CERT, NIST e
+          IBSEC.
+        </p>
+        <p>
+          Peguem o café, fiquem confortáveis e bora entender como não entrar em
+          pânico quando a sirene tocar!
+        </p>
+
+        <!-- Imagem do jogo 1: troque o bloco por <img src="../img/jogo-1.jpg" alt="Descrição"> -->
+        <figure class="shot">
+          <div class="thumb ph">
+            <img src="../../img/jogo/jogo-1.jpg" alt="" />
+          </div>
+         
+        </figure>
+
+        <h2>O que o caso Operation Blackout mostra na prática</h2>
+        <p>
+          Na missão, a história começa às 09:31, quando a Marina avisa que não
+          consegue mais abrir os documentos compartilhados
+          (<code>relatorio_financeiro.pdf</code>,
+          <code>planejamento_2026.xlsx</code>,
+          <code>contratos_clientes.docx</code> e
+          <code>apresentacao_comercial.pptx</code>). Só que, quando olhamos os
+          registros com calma, o sensor do servidor já tinha apitado alterações
+          simultâneas às 09:30, a auditoria mostrava escritas às 09:29, havia
+          sessões de autenticação às 09:28 e a nota de resgate surgiu às 09:32.
+        </p>
+
+        <!-- Imagem do jogo 2 -->
+
+        <figure class="shot">
+          <div class="thumb ph">
+            <img src="../../img/jogo/jogo-2.jpg" alt="" />
+          </div>
+         
+        </figure>
+
+        <p>No relatório final da missão, tudo se encaixa:</p>
+        <ul>
+          <li>
+            <strong>Resumo e evidências:</strong> incidentes de autenticação,
+            rede e arquivos (além do phishing reportado), sustentados por logs
+            de admin e relato do administrador.
+          </li>
+          <li>
+            <strong>Sistemas afetados:</strong> FILE SERVER alterado e FINANCIAL
+            SYSTEM indisponível por dependência, enquanto AUTH SERVER e EMAIL
+            SERVER seguem operacionais e WORKSTATION-07 permanece isolada sob
+            investigação.
+          </li>
+          <li>
+            <strong>Ação e riscos residuais:</strong> validação do Backup B
+            (segregado, de ontem às 23:00), recuperação por dependências e
+            necessidade de monitorar novos alertas e conciliar alterações
+            posteriores ao backup.
+          </li>
+        </ul>
+
+        <!-- Imagem do jogo 3 -->
+        <figure class="shot">
+          <div class="thumb ph">
+            <img src="../../img/jogo/jogo-3.jpg" alt="" />
+          </div>
+         
+        </figure>
+
+        <h2>O básico do SOC sem complicar</h2>
+        <p>
+          Para organizar o caos, o código do jogo (<code>BlackoutMission</code>)
+          espelha exatamente o que fazemos em um SOC de verdade:
+        </p>
+        <ul>
+          <li>
+            <strong>Observáveis e alertas:</strong> são as "pegadas" estranhas —
+            tipo várias falhas de login ou um monte de arquivo mudando ao mesmo
+            tempo — que fazem o EDR, antivírus, firewall ou sensor apitar.
+          </li>
+          <li>
+            <strong>Criação de caso:</strong> em vez de ficar com dez abas
+            abertas e tudo perdido, agrupamos as pistas
+            (<code>incidentClues</code>, <code>records</code> e
+            <code>incidentSystems</code>) em um único lugar com linha do tempo.
+          </li>
+          <li>
+            <strong>Manuais internos e públicos:</strong> sabe receita de bolo
+            que salva no aperto? Os playbooks internos dizem quem faz o quê e
+            como agir em cada tipo de incidente, enquanto os manuais públicos
+            dos fabricantes mostram como configurar e extrair o melhor de cada
+            ferramenta.
+          </li>
+          <li>
+            <strong>Fluxo de trabalho:</strong> monitorar → detectar/alertar →
+            agir rápido → comunicar quem precisa saber → investigar a causa raiz
+            → planejar e aplicar correções → reportar tudo para aprender depois.
+          </li>
+        </ul>
+
+        <h2>As cinco etapas de resposta (com o pé no código)</h2>
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Etapa</th>
+                <th>O que aconteceu na Operation Blackout</th>
+                <th>Como aparece no código</th>
+                <th>Frameworks de referência</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Preparação</td>
+                <td>
+                  Ter manuais prontos, saber quem depende de quem, rede
+                  segmentada e backup segregado antes do problema.
+                </td>
+                <td>
+                  <code>incidentSystems</code>, <code>copies</code> (A/B/C) e
+                  <code>restoreSteps</code>.
+                </td>
+                <td>
+                  NIST (Govern/Identify/Protect), CERT (prontidão), IBSEC
+                  (governança).
+                </td>
+              </tr>
+              <tr>
+                <td>2. Detecção e análise</td>
+                <td>
+                  Cruzar horários da autenticação, auditoria, sensor e chamado
+                  do Financeiro sem tirar conclusões precipitadas.
+                </td>
+                <td>
+                  <code>incidentClues</code>,
+                  <code>records</code> (09:28–09:32),
+                  <code>awards.evidence</code>.
+                </td>
+                <td>
+                  MITRE ATT&amp;CK (TTPs de acesso e impacto), CERT (triagem).
+                </td>
+              </tr>
+              <tr>
+                <td>3. Contenção</td>
+                <td>
+                  Isolar com autorização e proporcionalidade, sem apagar
+                  evidências nem derrubar o e-mail de coordenação.
+                </td>
+                <td>
+                  <code>authorized</code>, <code>contained</code>,
+                  <code>awards.security</code>, EMAIL SERVER ativo.
+                </td>
+                <td>
+                  NIST (Respond/Contain), CERT (contenção controlada), IBSEC
+                  (decisão executiva).
+                </td>
+              </tr>
+              <tr>
+                <td>4. Erradicação e recuperação</td>
+                <td>
+                  Testar a cópia em ambiente isolado e subir os serviços na
+                  ordem certa de dependência.
+                </td>
+                <td>
+                  <code>backup B</code>, <code>validated</code>,
+                  <code>safe</code>, <code>restored</code> (Autenticação → FILE
+                  → FINANCE → estações).
+                </td>
+                <td>NIST (Recover), CERT (reconstrução segura).</td>
+              </tr>
+              <tr>
+                <td>5. Lições aprendidas</td>
+                <td>
+                  Entregar relatório claro, conciliar dados pós-backup, ajustar
+                  regras e evoluir o processo.
+                </td>
+                <td>
+                  <code>complete</code>, <code>history</code>,
+                  <code>errors</code>, <code>points</code> (security, evidence,
+                  resilience).
+                </td>
+                <td>
+                  IBSEC (melhoria contínua), NIST / CERT (fechamento de ciclo).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Imagem do jogo 3 -->
+        <figure class="shot">
+          <div class="thumb ph">
+            <img src="../../img/jogo/jogo-4.jpg" alt="" />
+          </div>
+         
+        </figure>
+
+        <h2>Dois pontos de ouro que muita gente esquece</h2>
+        <p>
+          Além da parte técnica do servidor e do backup, quero deixar dois
+          recados muito carinhosos — e super sérios — para vocês levarem para a
+          vida e para a empresa:
+        </p>
+        <ul>
+          <li>
+            <strong>Treinamento de conscientização:</strong> não adianta ter o
+            firewall mais caro do mundo se ninguém sabe reconhecer um e-mail
+            suspeito ou um pedido estranho de acesso. Treinar as pessoas com
+            exemplos simples do dia a dia (sem julgar ninguém e criando um
+            ambiente seguro para reportar erros rápido) é o que faz o alerta
+            chegar antes de o estrago crescer.
+          </li>
+          <li>
+            <strong>Auditoria de fornecedores (depois e sempre!):</strong> sabe
+            aquela história de confiar de olhos fechados? Em segurança, isso
+            cobra caro. Só neste ano de 2026, já vimos ataque envolvendo
+            FortiGate em que o fornecedor não utilizava autenticação multifator
+            (MFA) — e olha o tamanho da dor de cabeça que isso gera para quem
+            está conectado a ele! Por isso, fazer auditoria contínua e
+            pós-contratação de fornecedores é essencial: confira se eles
+            realmente usam MFA, como protegem os acessos, qual o plano de
+            resposta deles e se cumprem o que prometeram no contrato.
+          </li>
+        </ul>
+
+        <h2>Referências para se aprofundar</h2>
+        <ul>
+          <li>
+            <strong>MITRE ATT&amp;CK</strong> — Mapeamento de táticas, técnicas
+            e procedimentos de ataque.
+          </li>
+          <li>
+            <strong>CERT (SEI / CMU &amp; CERT.br)</strong> — Gestão de
+            incidentes, coordenação e preservação de evidências.
+          </li>
+          <li>
+            <strong>NIST (CSF / SP 800-61)</strong> — Governança, resposta e
+            recuperação de incidentes.
+          </li>
+          <li>
+            <strong>IBSEC</strong> — Governança, liderança e comunicação em
+            segurança da informação.
+          </li>
+        </ul>
+        <p>
+          Base do estudo: Cyber Kill Chain (2015), NIST Cybersecurity Framework
+          (2018), Incident Management (2022), MITRE ATT&amp;CK (2024) e IBSEC.
+        </p>
+
+        <div class="sign">
+          <p>Obrigada demais pela leitura! 💖 Espero que tenham gostado.</p>
+          <p>
+            Fiquem de olhos abertos, cuidado com os incidentes — fiquem sempre
+            preparados com o backup testado e o playbook na mão.
+          </p>
+          <p>Um beijo, <strong>CyberLoves</strong>. Até a próxima.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 LARISSA GAMA ALECRIM</span>
+        <span class="fnav">
+          <a href="https://larissagama.vercel.app/portfolio/"
+            ><span>‹</span> VOLTAR AO PORTFÓLIO</a
+          >
+          <a href="https://larissagama.vercel.app/game"
+            >JOGAR OPERATION BLACKOUT <span>›_</span></a
+          >
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
